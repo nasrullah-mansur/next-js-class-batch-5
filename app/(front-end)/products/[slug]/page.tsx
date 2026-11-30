@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import SlickSlider from "@/components/front-end/pages/single-product/SlickSlider";
 import Container from "@/components/ui/container";
 import { ProductType } from "@/types/product";
@@ -6,6 +6,7 @@ import { ProductImageType } from "@/types/product_image";
 
 import ProductDetailsClient from "@/components/front-end/pages/single-product/product-details";
 import ProductCart from "@/components/front-end/shared/produt-cart";
+import { getSingleProductBySlug } from "@/utils/db/getProducts";
 
 
 const product: ProductType = {
@@ -135,15 +136,37 @@ export default async function ProductDetails(
 
     const { slug } = await params;
 
+    const { data, error } = await getSingleProductBySlug(slug);
 
-    const { product_galleries, details, ...rest } = product;
+
+
+
+    if (error) {
+        return (
+            <div className="p-6 border text-center">{error?.message ?? "Something Error"}</div>
+        )
+    }
+
+    if (!data) {
+        return (
+            <div className="p-6 border text-center">No Product Found</div>
+        )
+    }
+
+
+    console.log(data);
+
+
+
+
+    const { product_images, details, ...rest } = data;
 
 
     return (
         <Container className="py-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
                 <div>
-                    <SlickSlider productImages={(product_galleries as ProductImageType[])} />
+                    <SlickSlider productImages={(product_images as ProductImageType[])} />
                 </div>
                 <div>
 

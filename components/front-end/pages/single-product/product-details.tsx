@@ -150,10 +150,10 @@ export default function ProductDetails({ product }: { product: ProductType }) {
     return (
         <>
             <h1 className="text-5xl">{product.title}</h1>
-            <p className="mt-10 text-lg">${product_price_range(product.price_and_size)} <span className="text-xs">({product_discount(product.discount, product.discount_type)})</span></p>
+            <p className="mt-10 text-lg">${product_price_range(product.product_prices)} <span className="text-xs">({product_discount(product.discount, product.discount_type)})</span></p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
-                {product.price_and_size.map(item => (
+                {product.product_prices.map(item => (
                     <li key={item.id} className={`border p-3 rounded-sm ${checkCheckboxActive(item.id) == true ? "border-gray-500" : "border-gray-200"}`}>
                         <div className="flex items-center gap-x-2">
                             <Checkbox onCheckedChange={() => handleCheckChanged(item.id, item.price, item.size)} checked={checkCheckboxActive(item.id)} id={`size-${item.id}`} />

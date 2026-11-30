@@ -6,6 +6,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export default function ProductCart({ product }: { product: ProductType }) {
+
+    console.log(product);
+
+
     return (
         <div className="border p-2">
             <Image
@@ -22,7 +26,7 @@ export default function ProductCart({ product }: { product: ProductType }) {
                 </Link>
             </h4>
 
-            <p className="text-sm">${product_price_range(product.price_and_size)} <span className="text-xs">({product_discount(product.discount, product.discount_type)})</span></p>
+            <p className="text-sm">${product_price_range(product.product_prices)} <span className="text-xs">({product_discount(product.discount, product.discount_type)})</span></p>
 
             <Button nativeButton={false} className="flex justify-center items-center w-full mt-3 cursor-pointer"
                 render={<Link href={`/products/${product.slug}`}>

@@ -34,6 +34,7 @@ import { ProductType } from "@/types/product";
 import { ProductPriceType } from "@/types/product_price";
 import { createClient } from "@/utils/supabase/client";
 import { Trash2Icon } from "lucide-react";
+import Link from "next/link";
 
 const db = createClient();
 const ITEMS_PER_PAGE = 3;
@@ -257,8 +258,10 @@ export default function ProductIndex() {
 
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
-                                        <Button size="sm">
-                                            Edit
+                                        <Button nativeButton={false} size="sm" render={
+                                            <Link href={`/back-end/products/edit/${item.id}`}>Edit</Link>
+                                        }>
+
                                         </Button>
 
                                         {/* Delete button */}

@@ -1,5 +1,6 @@
 import LatestProduct from "@/components/front-end/pages/home/latest-product";
 import { ProductType } from "@/types/product";
+import { getProductsWithRange } from "@/utils/db/getProducts";
 
 
 export const products: ProductType[] = [
@@ -95,9 +96,25 @@ export const products: ProductType[] = [
 
 export default async function Home() {
 
+
+  const { data, error } = await getProductsWithRange(0, 12);
+
+  if (error) {
+    return (
+      <div className="p-6 border text-center">{error?.message ?? "Something Error"}</div>
+    )
+  }
+
+  if (data.length === 0) {
+    return (
+      <div className="p-6 border text-center">No Product Found</div>
+    )
+  }
+
+
   return (
     <>
-      <LatestProduct products={products} />
+      <LatestProduct products={data} />
       {/* <FeaturedProducts products={products} /> */}
     </>
   )
