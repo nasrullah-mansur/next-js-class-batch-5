@@ -7,9 +7,6 @@ import Link from 'next/link'
 
 export default function ProductCart({ product }: { product: ProductType }) {
 
-    console.log(product);
-
-
     return (
         <div className="border p-2">
             <Image

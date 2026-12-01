@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/providers/cartProvider";
 
 
-export default function OrderSummery() {
+export default function OrderSummery({ onOrder }: { onOrder: () => void }) {
 
     const { carts } = useCartStore(store => store);
     const deliveryCharge = 85;
@@ -53,7 +53,7 @@ export default function OrderSummery() {
                     </div>
                 </div>
             </div>
-            <Button size={"lg"} className="rounded-none cursor-pointer mt-5 w-full">Place Order</Button>
+            <Button size={"lg"} onClick={onOrder} className="rounded-none cursor-pointer mt-5 w-full">Place Order</Button>
 
         </>
     )

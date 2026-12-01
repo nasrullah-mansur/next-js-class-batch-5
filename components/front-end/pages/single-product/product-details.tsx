@@ -105,7 +105,14 @@ export default function ProductDetails({ product }: { product: ProductType }) {
         if (price_and_size.length === 0) {
             toast.error("Please select a size first then order");
             setOrderBtnActive(true);
+
+            return;
         }
+
+        console.log(carts);
+
+
+
     }
 
     const handleAddToCart = () => {

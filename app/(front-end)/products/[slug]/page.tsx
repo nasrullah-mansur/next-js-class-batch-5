@@ -154,10 +154,6 @@ export default async function ProductDetails(
     }
 
 
-    console.log(data);
-
-
-
 
     const { product_images, details, ...rest } = data;
 

@@ -1,5 +1,21 @@
 
-export default function CustomerInfo() {
+
+type CustomerType = {
+    name: string;
+    phone: string;
+    district: string;
+    thana: string;
+    full_address: string;
+}
+
+
+
+
+
+export default function CustomerInfo({ customer, setCustomer }: {
+    customer: CustomerType;
+    setCustomer: (obj: CustomerType) => void
+}) {
     return (
         <div>
             <div className="mx-auto border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
@@ -12,7 +28,7 @@ export default function CustomerInfo() {
                     </p>
                 </div>
 
-                <form className="space-y-5">
+                <div className="space-y-5">
                     {/* Customer Name */}
                     <div>
                         <label
@@ -22,6 +38,8 @@ export default function CustomerInfo() {
                             Customer Name
                         </label>
                         <input
+                            value={customer.name}
+                            onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
                             type="text"
                             id="customer-name"
                             name="name"
@@ -39,6 +57,8 @@ export default function CustomerInfo() {
                             Phone Number
                         </label>
                         <input
+                            value={customer.phone}
+                            onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
                             type="tel"
                             id="customer-phone"
                             name="phone"
@@ -59,9 +79,10 @@ export default function CustomerInfo() {
                             </label>
                             <div className="relative mt-1.5">
                                 <select
+                                    value={customer.district}
+                                    onChange={(e) => setCustomer({ ...customer, district: e.target.value })}
                                     id="district"
                                     name="district"
-                                    defaultValue=""
                                     className="block w-full appearance-none rounded-lg border border-zinc-300 bg-white py-2.5 pr-10 pl-3.5 text-sm text-zinc-900 transition-colors focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
                                 >
                                     <option value="" disabled>
@@ -102,6 +123,8 @@ export default function CustomerInfo() {
                                 Thana / Upazila
                             </label>
                             <input
+                                value={customer.thana}
+                                onChange={(e) => setCustomer({ ...customer, thana: e.target.value })}
                                 type="text"
                                 id="thana"
                                 name="thana"
@@ -119,7 +142,8 @@ export default function CustomerInfo() {
                                 Full Address
                             </label>
                             <textarea
-
+                                value={customer.full_address}
+                                onChange={(e) => setCustomer({ ...customer, full_address: e.target.value })}
                                 id="full-address"
                                 name="full-address"
                                 className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 focus:outline-none"
@@ -127,16 +151,8 @@ export default function CustomerInfo() {
                         </div>
                     </div>
 
-                    {/* Submit Button */}
-                    <div className="pt-2">
-                        <button
-                            type="submit"
-                            className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-                        >
-                            Save Address
-                        </button>
-                    </div>
-                </form>
+
+                </div>
             </div>
         </div>
     )
