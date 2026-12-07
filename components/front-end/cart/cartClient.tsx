@@ -6,15 +6,10 @@ import OrderSummery from '@/components/front-end/pages/cart/orderSummery';
 import Container from '@/components/ui/container';
 import { useCartStore } from '@/providers/cartProvider';
 import { createClient } from '@/utils/supabase/client';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 
 export default function CartClient() {
-
-    const router = useRouter();
-
-    const appUrl = "http://localhost:3000/"
 
     const { carts } = useCartStore(store => store);
     const [customer, setCustomer] = useState({
@@ -56,29 +51,14 @@ export default function CartClient() {
         };
 
 
+        // Store credentials and success/fail/cancel URLs are set on the server (/api/order).
         const sslcommerzData = {
-            store_id: "webde6b0ebdd167396",
-            store_passwd: "EhI2v4CCGnWt",
-
             total_amount: data.total_amount,
-            currency: "BDT",
             tran_id: data.id,
 
-            success_url: `${appUrl}/order/success`,
-            fail_url: `${appUrl}/order/fail`,
-            cancel_url: `${appUrl}/order/cancel`,
-
-            shipping_method: "NO",
-            product_name: "Multiple Product",
-            product_category: "General",
-            product_profile: "general",
-
             cus_name: data.name,
-            cus_email: "",
             cus_add1: data.full_address,
             cus_city: data.district,
-            cus_postcode: "1000",
-            cus_country: "Bangladesh",
             cus_phone: data.phone
         }
 
@@ -103,7 +83,8 @@ export default function CartClient() {
 
             if (responseJson.status) {
 
-                router.push(responseJson.sslRes.GatewayPageURL);
+                // External URL: do a full page navigation to the SSLCommerz gateway
+                window.location.href = responseJson.gatewayUrl;
 
             }
 
