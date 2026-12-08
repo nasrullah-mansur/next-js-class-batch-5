@@ -40,6 +40,7 @@ import {
     TabsList,
     TabsTrigger,
 } from "@/components/ui/tabs"
+import { authClient } from "@/lib/auth-client"
 import { createClient } from "@/utils/supabase/client"
 import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
@@ -150,21 +151,43 @@ export default function LoginPage() {
 
         try {
 
-            const { data, error } = await supabase.auth.signUp({
+            // const { data, error } = await supabase.auth.signUp({
+            //     email: signUpFormData.email,
+            //     password: signUpFormData.password,
+            // })
+
+
+            // if (data.user) {
+            //     setActiveTab("login")
+            //     toast.success("Signup successfully")
+            //     signupForm.reset();
+            // }
+
+            // else {
+            //     toast.error("Signup fail")
+            // }
+
+
+            const { data, error } = await authClient.signUp.email({
                 email: signUpFormData.email,
                 password: signUpFormData.password,
-            })
+                name: "Nasrullah Mansur",
+                // image, // User image URL (optional)
+                callbackURL: "/back-end" // A URL to redirect to after the user verifies their email (optional)
+            }, {
+                onRequest: (ctx) => {
+                    //show loading
+                },
+                onSuccess: (ctx) => {
+                    //redirect to the dashboard or sign in page
+                },
+                onError: (ctx) => {
+                    // display the error message
+                    alert(ctx.error.message);
+                    console.log(ctx);
 
-
-            if (data.user) {
-                setActiveTab("login")
-                toast.success("Signup successfully")
-                signupForm.reset();
-            }
-
-            else {
-                toast.error("Signup fail")
-            }
+                },
+            });
 
 
 
