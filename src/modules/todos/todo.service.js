@@ -1,21 +1,29 @@
 import { supabase } from "../../config/supabase.js";
+import ApiError from "../../utils/ApiError.js";
 
 const getTodos = async () => {
-    const { data, error } = await supabase.from("todos")
-        .select("*")
 
-    if (error) {
-        return {
-            status: false,
-            message: error.message || "Something error"
+    try {
+        const { data, error } = await supabase.from("todos")
+            .select("test")
+
+        if (error) {
+            throw new ApiError(401, "Database Error");
         }
+
+        return data;
+
+
+    } catch (error) {
+
+        throw new ApiError(401, error.message || "Something error");
     }
 
-    return {
-        status: true,
-        todos: data,
-    }
+
+
+
 }
+
 
 
 const createTodo = async (formData) => {

@@ -1,24 +1,22 @@
+import { HTTP_STATUS } from "../../constants/httpStatus.js";
 import { todosService } from "./todo.service.js";
 
 
-const getTodos = async (req, res) => {
+const getTodos = async (req, res, next) => {
 
-    const data = await todosService.getTodos();
+    try {
+        const data = await todosService.getTodos();
 
-
-    if (data.status) {
-        res.json({
+        res.status(HTTP_STATUS.OK).json({
             status: true,
             message: "Todos retrieved successfully",
-            todos: data.todos
+            todos: data
         })
+
+    } catch (error) {
+        next(error);
     }
 
-
-    res.json({
-        status: false,
-        message: data.message || "Something error",
-    })
 
 
 }
