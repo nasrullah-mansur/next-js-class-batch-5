@@ -1,0 +1,37 @@
+// Packages;
+express
+cors
+dotenv
+zod
+
+@prisma/client@7
+@prisma/adapter-pg
+pg
+
+
+// Developer dependency;
+npm install -D typescript tsx prisma@7
+npm install -D @types/node @types/express @types/cors @types/pg
+npm install -D tsc-alias
+
+
+// Commands
+npx tsc --init
+npx prisma init --datasource-provider postgresql
+npx prisma init --datasource-provider postgresql --output ../generated/prisma
+
+
+// Prisma migration;
+npx prisma migrate dev --name init
+npx prisma generate
+
+
+// Scripts;
+"scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc && tsc-alias",
+    "start": "node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+}
