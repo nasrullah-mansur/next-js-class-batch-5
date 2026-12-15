@@ -1,0 +1,8 @@
+model Category {
+    id        Int      @id @default(autoincrement())
+    title     String
+    slug      String
+    createdAt DateTime @default(now()) @map("created_at")
+
+    @@map("categories")
+}
