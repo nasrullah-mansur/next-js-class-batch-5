@@ -6,6 +6,7 @@ import ENV from "@/config/env.js";
 import { errorMiddleware } from "@/middleware/error.middleware.js";
 import { notFoundMiddleware } from "@/middleware/not-found.middleware.js";
 import router from "@/route/index.js";
+import cookieParser from "cookie-parser";
 
 
 // CORS Configuration
@@ -23,6 +24,7 @@ const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // API Routes
 app.use('/api/v1', router);

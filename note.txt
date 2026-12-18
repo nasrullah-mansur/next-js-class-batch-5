@@ -35,3 +35,8 @@ npx prisma generate
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio"
 }
+
+
+1. url hit by post method;
+2. 
+

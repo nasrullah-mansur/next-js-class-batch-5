@@ -1,8 +1,7 @@
-
 import type { RequestHandler } from "express";
 import type { ZodType } from "zod";
 
-type ValidationSource = "body" | "params" | "query";
+type ValidationSource = "body" | "params" | "query" | "headers";
 
 const validateRequest = (
     schema: ZodType,
@@ -16,7 +15,6 @@ const validateRequest = (
                 field: issue.path.join(".") || source,
                 message: issue.message,
             }));
-
 
             return next({
                 statusCode: 400,

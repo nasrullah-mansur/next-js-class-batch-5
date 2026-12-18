@@ -21,6 +21,10 @@ const envSchema = z.object({
     DIRECT_URL: z
         .string()
         .min(1, "DIRECT_URL is required"),
+
+    PRIVATE_KEY: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
 });
 
 const envValidation = envSchema.safeParse(process.env);
