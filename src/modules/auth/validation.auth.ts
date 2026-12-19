@@ -64,6 +64,50 @@ export const bearerTokenSchema = z.object({
         .transform((value) => value.replace(/^Bearer\s+/i, "").trim()),
 });
 
+
+export const resetPasswordSchema = z.object({
+
+    email: z
+        .string()
+        .email("Please provide a valid email address")
+        .toLowerCase()
+        .trim(),
+
+
+});
+
+
+export const updatePasswordSchema = z
+    .object({
+        token: z
+            .string()
+            .length(32, "Invalid or expired token")
+            .regex(/^[a-zA-Z0-9]+$/, "Invalid token format"),
+
+        password: z
+            .string()
+            .min(8, "Password must be at least 8 characters")
+            .max(32, "Password cannot exceed 32 characters"),
+
+        confirm_password: z
+            .string()
+            .min(1, "Please confirm your password"),
+    })
+    .superRefine(({ password, confirm_password }, ctx) => {
+        if (password !== confirm_password) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["confirm_password"],
+                message: "Passwords do not match",
+            });
+        }
+    });
+
+export type UpdatePasswordType = z.infer<
+    typeof updatePasswordSchema
+>;
+
+
 export type BearerTokenInput = z.infer<typeof bearerTokenSchema>;
 
 export type LoginInput = z.infer<typeof loginSchema>;

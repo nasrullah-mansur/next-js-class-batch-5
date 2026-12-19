@@ -1,2 +1,0 @@
--- AlterTable
-ALTER TABLE "categories" ADD COLUMN     "created-at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

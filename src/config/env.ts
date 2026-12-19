@@ -25,6 +25,34 @@ const envSchema = z.object({
     PRIVATE_KEY: z
         .string()
         .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_HOST: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_PORT: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_USER: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_PASS: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_SECURE: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    SMTP_FROM: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
+
+    FRONT_END_URL: z
+        .string()
+        .min(1, "PRIVATE_KEY is required"),
 });
 
 const envValidation = envSchema.safeParse(process.env);

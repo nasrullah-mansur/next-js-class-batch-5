@@ -9,14 +9,15 @@ enum Role {
 }
 
 model User {
-    id        Int      @id @default(autoincrement())
-    name      String
-    email     String   @unique
-    password  String
-    image     String?
-    status    Status   @default(Active)
-    role      Role     @default(Worker)
-    createdAt DateTime @default(now())
+    id                 Int      @id @default(autoincrement())
+    name               String
+    email              String   @unique
+    password           String
+    image              String?
+    resetPasswordToken String?  @unique
+    status             Status   @default(Active)
+    role               Role     @default(Worker)
+    createdAt          DateTime @default(now())
 
     @@map("users")
 }

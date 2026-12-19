@@ -25,28 +25,23 @@ const signup = catchAsync(async (req, res) => {
 })
 
 const login = catchAsync(async (req, res) => {
+    const result = await authService.login(req.body);
 
-    const user = await authService.login(req.body);
-
-    if ("status" in user && !user.status) {
-        res.status(401).json({
+    if (!result.status) {
+        return res.status(401).json({
             status: false,
-            message: user.message
-        })
+            message: result.message,
+        });
     }
 
+    setCookie(res, result.token as string);
 
-    setCookie(res, user.token as string);
-
-    const { user: responseData } = user;
-
-    successResponse(res, {
-        statusCode: 201,
-        data: responseData,
-        message: "Signup successfully"
+    return successResponse(res, {
+        statusCode: 200,
+        data: result.user,
+        message: "Login successfully",
     });
-
-})
+});
 
 
 const profile = catchAsync(async (req, res) => {
@@ -73,8 +68,64 @@ const profile = catchAsync(async (req, res) => {
 
 
 
+const resetPass = catchAsync(async (req, res) => {
+
+    const email = req.body.email;
+
+
+    const user = await authService.resetPass(email);
+
+
+    if (!user.status) {
+        res.status(401).json({
+            status: false,
+            message: user.message
+        })
+
+    }
+
+
+    successResponse(res, {
+        statusCode: 201,
+        data: user,
+        message: "Reset link sent to email"
+    });
+})
+
+const changePass = catchAsync(async (req, res) => {
+
+    const { password, token } = req.body;
+
+
+    const user = await authService.changePass(password, token);
+
+
+    if (!user.status) {
+        res.status(401).json({
+            status: false,
+            message: user.message
+        })
+
+    }
+
+
+    successResponse(res, {
+        statusCode: 201,
+        data: user,
+        message: "Password updated successfully"
+    });
+})
+
+
+
+
+
+
+
 export const authController = {
     signup,
     login,
-    profile
+    profile,
+    resetPass,
+    changePass
 }
